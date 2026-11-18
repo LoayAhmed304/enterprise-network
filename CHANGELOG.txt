@@ -1,0 +1,26 @@
+Commit: 
+Author: 
+Date: 
+
+Changes:
+- 
+- 
+
+Files Modified:
+- 
+- 
+
+==================================================
+Commit: init project structure
+Author: Loay
+Date: 2026-11-18
+
+Changes:
+- Create empty .pkt file
+- Create project structure directories and template files.
+
+Files Modified:
+- all
+
+==================================================
+==================================================
