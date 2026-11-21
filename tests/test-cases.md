@@ -4,9 +4,9 @@
 
 | Test ID | Description                                       | Expected Result |
 | ------- | ------------------------------------------------- | --------------- |
-| LO-001  | PC-A pings PC-B                                   | Pass            |
-| MO-002  | PC-A pings Router-A                               | Pass            |
-| TO-003  | Switch-A pings Router-A                           | Pass            |
+| LO-001  | PC-A pings PC-B (example)                         | Pass            |
+| MO-002  | PC-A pings Router-A (example)                     | Pass            |
+| TO-003  | Switch-A pings Router-A (example)                 | Pass            |
 | TA-004  | PC-A communicates with PC-C across different VLAN | Fail            |
 
 ## Execution Rules

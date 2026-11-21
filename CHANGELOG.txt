@@ -1,14 +1,16 @@
-Commit: 
-Author: 
-Date: 
+
+==================================================
+Commit: feat: physical topology and switch configurations
+Author: Loay
+Date: 21/11/2026
 
 Changes:
-- 
-- 
+- Added all needed devices and their connections in main.pkt file.
+- Added switches and setup VLANs (and updated their configuration files).
 
 Files Modified:
-- 
-- 
+- main.pkt
+- configs/*
 
 ==================================================
 Commit: init project structure
