@@ -1,5 +1,28 @@
 
 ==================================================
+Commit: feat: router configuration, inter-VLAN routing, and OSPF
+Author: Antonious
+Date: 24/11/2026
+
+Changes:
+- Configured R-HQ1 sub-interfaces (Router-on-a-Stick) for HQ VLANs (10, 20, 30, 50).
+- Configured R-BR1 sub-interfaces (Router-on-a-Stick) for Branch VLANs (60, 70).
+- Configured WAN IP addresses on point-to-point links between all routers.
+- Configured OSPF routing (Process 1, Area 0) on internal routers (R-HQ1, R-HQ2, R-BR1).
+- Configured static default route on R-HQ2 toward ISP and advertised it into OSPF.
+- Configured static return route on R-ISP toward R-HQ2.
+- Updated router configuration files (R-HQ1, R-HQ2, R-BR1, R-ISP).
+- Added routing verification test suite (tests/routing-tests.md).
+
+Files Modified:
+- main.pkt
+- configs/routers/R-HQ1.md
+- configs/routers/R-HQ2.md
+- configs/routers/R-BR1.md
+- configs/routers/R-ISP.md
+- tests/routing-tests.md
+
+==================================================
 Commit: feat: physical topology and switch configurations
 Author: Loay
 Date: 21/11/2026
