@@ -1,5 +1,28 @@
 
 ==================================================
+Commit: feat: security ACLs and connectivity testing
+Author: Tasneem
+Date: 04/12/2026
+
+Changes:
+- Completed the Student 4 (Network Security and Testing Engineer) responsibilities.
+- Configured BRANCH-STUDENTS-IN extended ACL on R-BR1, applied inbound on G0/0.70.
+- Denied all IPv4 traffic from BRANCH-STUDENTS to ADMIN while preserving HTTP, DNS, and Internet connectivity.
+- Configured ENGINEERING-IN extended ACL on R-HQ1, applied inbound on G0/0.20.
+- Denied ENGINEERING HTTP access to ADMIN while permitting other IPv4 communication.
+- Verified ACL configurations, interface assignments, and required security policies.
+- Performed the 16 required connectivity tests.
+- Updated router configuration documentation and added security and connectivity verification tests.
+
+Files Modified:
+- packet-tracer/main.pkt
+- configs/routers/R-HQ1.md
+- configs/routers/R-BR1.md
+- tests/security-tests.md
+- CHANGELOG.txt
+
+
+==================================================
 Commit: feat: DHCP, DNS, HTTP, and NAT/PAT
 Author: Mostafa Abdalgalel
 Date: 25/11/2026
