@@ -1,5 +1,39 @@
 
 ==================================================
+Commit: feat: DHCP, DNS, HTTP, and NAT/PAT
+Author: Mostafa Abdalgalel
+Date: 25/11/2026
+
+Changes:
+- Completed the Student 3 (Network Services Engineer) responsibilities.
+- Configured five DHCP pools on R-HQ1 and R-BR1 and enabled DHCP on all 11 PCs.
+- Configured static addresses and HTTP on DNS-WEB, ADMIN-WEB, and INTERNET-SERVER, plus three DNS records on DNS-WEB.
+- Configured PAT overload on R-HQ2 for all six internal subnets.
+- Updated the device documentation and added the network services verification tests.
+
+Files Modified:
+- CHANGELOG.txt
+- README.md
+- configs/routers/R-HQ1.md
+- configs/routers/R-BR1.md
+- configs/routers/R-HQ2.md
+- configs/end-devices/HQ/ADMIN-WEB.md
+- configs/end-devices/HQ/DNS-WEB.md
+- configs/end-devices/Internet/INTERNET-SERVER.md
+- configs/end-devices/HQ/HQ-PC1.md
+- configs/end-devices/HQ/HQ-PC2.md
+- configs/end-devices/HQ/HQ-PC3.md
+- configs/end-devices/HQ/HQ-PC4.md
+- configs/end-devices/HQ/HQ-PC5.md
+- configs/end-devices/HQ/HQ-PC6.md
+- configs/end-devices/HQ/HQ-PC7.md
+- configs/end-devices/Branch/BR-PC1.md
+- configs/end-devices/Branch/BR-PC2.md
+- configs/end-devices/Branch/BR-PC3.md
+- configs/end-devices/Branch/BR-PC4.md
+- tests/network-services-tests.md
+
+==================================================
 Commit: feat: router configuration, inter-VLAN routing, and OSPF
 Author: Antonious
 Date: 24/11/2026
