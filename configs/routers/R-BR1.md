@@ -26,6 +26,22 @@
 | `BRANCH-STAFF` | 60 | 192.168.60.0/24 | 192.168.60.1 | 192.168.50.10 | 192.168.60.1–192.168.60.20 |
 | `BRANCH-STUDENTS` | 70 | 192.168.70.0/24 | 192.168.70.1 | 192.168.50.10 | 192.168.70.1–192.168.70.20 |
 
+## ACLs
+
+| ACL Name | Type | Interface | Direction |
+| -------- | ---- | --------- | --------- |
+| `BRANCH-STUDENTS-IN` | Extended Named | G0/0.70 | Inbound |
+
+### BRANCH-STUDENTS-IN
+
+| Sequence | Action | Protocol | Source | Destination | Destination Port |
+| -------- | ------ | -------- | ------ | ----------- | ---------------- |
+| 10 | Deny | IP | 192.168.70.0/24 | 192.168.10.0/24 | Any |
+| 20 | Permit | TCP | 192.168.70.0/24 | 192.168.50.10 | 80 (HTTP) |
+| 30 | Permit | UDP | 192.168.70.0/24 | 192.168.50.10 | 53 (DNS) |
+| 40 | Permit | TCP | 192.168.70.0/24 | 192.168.50.10 | 53 (DNS) |
+| 50 | Permit | IP | Any | Any | Any |
+
 ## Notes
 
 - Routing configured by Student 2 (Routing Engineer).
@@ -35,3 +51,10 @@
 - Participates in OSPF Area 0 with R-HQ2.
 - Learns default route dynamically from R-HQ2 via OSPF.
 - DHCP configured by Mostafa Abdalgalel (Student 3, Network Services Engineer).
+- ACLs configured by Student 4 (Network Security and Testing Engineer).
+- BRANCH-STUDENTS-IN is applied inbound on G0/0.70 to filter traffic originating from VLAN 70.
+- Denies all IPv4 traffic from BRANCH-STUDENTS to the ADMIN subnet.
+- Explicitly permits HTTP and DNS traffic to DNS-WEB.
+- DNS is permitted over both UDP and TCP port 53.
+- The final permit rule preserves remaining connectivity, including Internet access, and prevents unintended implicit denies.
+- The extended ACL is placed close to the source to discard prohibited traffic before it traverses the WAN.

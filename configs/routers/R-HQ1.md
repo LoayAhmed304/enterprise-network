@@ -31,6 +31,20 @@
 | `HQ-ENGINEERING` | 20 | 192.168.20.0/24 | 192.168.20.1 | 192.168.50.10 | 192.168.20.1–192.168.20.20 |
 | `HQ-IT` | 30 | 192.168.30.0/24 | 192.168.30.1 | 192.168.50.10 | 192.168.30.1–192.168.30.20 |
 
+## ACLs
+
+| ACL Name | Type | Interface | Direction |
+| -------- | ---- | --------- | --------- |
+| `ENGINEERING-IN` | Extended Named | G0/0.20 | Inbound |
+
+### ENGINEERING-IN
+
+| Sequence | Action | Protocol | Source | Destination | Destination Port |
+| -------- | ------ | -------- | ------ | ----------- | ---------------- |
+| 10 | Deny | TCP | 192.168.20.0/24 | 192.168.10.0/24 | 80 (HTTP) |
+| 20 | Permit | IP | 192.168.20.0/24 | 192.168.10.0/24 | Any |
+| 30 | Permit | IP | Any | Any | Any |
+
 ## Notes
 
 - Routing configured by Student 2 (Routing Engineer).
@@ -40,3 +54,10 @@
 - Participates in OSPF Area 0 with R-HQ2.
 - DHCP configured by Mostafa Abdalgalel (Student 3, Network Services Engineer).
 - The VLAN 10 exclusion reserves the static address for ADMIN-WEB. DNS-WEB uses a static address in VLAN 50.
+- ACLs configured by Student 4 (Network Security and Testing Engineer).
+- ENGINEERING-IN is applied inbound on G0/0.20 to filter traffic originating from VLAN 20.
+- Denies HTTP traffic (TCP destination port 80) from ENGINEERING to the ADMIN subnet.
+- Permits all other IPv4 communication between ENGINEERING and ADMIN, including ICMP.
+- The specific HTTP deny rule precedes the general IP permit rule to ensure correct first-match ACL processing.
+- The final permit rule preserves connectivity to other departments and services.
+- The extended ACL is placed close to the source to prevent unnecessary forwarding of prohibited traffic.
