@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Group 10 — Engineering Corporation Enterprise Network Documentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 12mm 12mm 12mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    font-size: 8.8pt;
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+  }
+  /* Cover Header */
+  .cover {
+    border: 2px solid #0f2d52;
+    border-radius: 7px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);
+    margin-bottom: 12px;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5px solid #0f2d52;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .uni {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #0f2d52;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .course-badge {
+    background: #0f2d52;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+  .cover h1 {
+    font-size: 16.5pt;
+    color: #0f2d52;
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+  }
+  .cover .subtitle {
+    font-size: 9.8pt;
+    color: #334155;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .meta-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 5px 8px;
+  }
+  .meta-box .lbl {
+    font-size: 7pt;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .meta-box .val {
+    font-size: 8.4pt;
+    color: #0f172a;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 11.2pt;
+    color: #0f2d52;
+    border-bottom: 1.8px solid #1d4ed8;
+    padding-bottom: 3px;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.4pt;
+    color: #1e3a8a;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 5px 0;
+  }
+  ul {
+    margin: 3px 0 6px 0;
+    padding-left: 16px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 8px 0;
+    font-size: 7.9pt;
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th {
+    background: #0f2d52;
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6px;
+    font-weight: 600;
+    border: 1px solid #0f2d52;
+  }
+  td {
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  /* Badges & Code */
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #1d4ed8;
+    padding: 8px 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    white-space: pre-wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+  }
+  .pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+  .callout {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f2d52;
+    border-radius: 4px;
+    padding: 8px 11px;
+    margin: 8px 0 10px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .diagram-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 10px;
+    margin: 8px 0 12px 0;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .section-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .small {
+    font-size: 8pt;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER & SECTION 1: GROUP MEMBERS ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="uni">
+      Faculty of Engineering — Cairo University<br>
+      Computer Engineering Department (CMPS301 — Computer Networks)
+    </div>
+    <div class="course-badge">GROUP 10</div>
+  </div>
+  <h1>Engineering Corporation Enterprise Network</h1>
+  <div class="subtitle">Complete Network Design, Configuration, Security, and Verification Documentation</div>
+  <div class="meta-grid">
+    <div class="meta-box">
+      <div class="lbl">Group Number</div>
+      <div class="val">Group 10</div>
+    </div>
+    <div class="meta-box">
+      <div class="lbl">Simulation Software</div>
+      <div class="val">Cisco Packet Tracer 9.0</div>
+    </div>
+    <div class="meta-box">
+      <div class="lbl">Packet Tracer File</div>
+      <div class="val">Group10_EnterpriseNetwork.pkt</div>
+    </div>
+    <div class="meta-box">
+      <div class="lbl">Evidence File</div>
+      <div class="val">Group10_CommandEvidence.txt</div>
+    </div>
+  </div>
+</div>
+
+<h2>1. Group Members &amp; Responsibilities</h2>
+<p>This project was implemented collaboratively by Group 10. Each member led a core engineering domain while maintaining full team understanding of the complete end-to-end enterprise network.</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:8%">Role #</th>
+      <th style="width:22%">Student Name</th>
+      <th style="width:12%">Student ID</th>
+      <th style="width:26%">University Email</th>
+      <th style="width:32%">Primary Responsibilities</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Student 1</td>
+      <td><strong>Loay Ahmed</strong></td>
+      <td><code>9230693</code></td>
+      <td>loay.mohamed03@eng-st.cu.edu.eg</td>
+      <td>Network Infrastructure Engineer — Physical topology, Cisco 2960 switches, VLAN creation, access ports, 802.1Q trunks</td>
+    </tr>
+    <tr>
+      <td>Student 2</td>
+      <td><strong>Antonious Nagy</strong></td>
+      <td><code>9230260</code></td>
+      <td>antonious.gerges07@eng-st.cu.edu.eg</td>
+      <td>Routing Engineer — Cisco 2911 routers, Router-on-a-Stick sub-interfaces, WAN addressing, OSPF Area 0, default routing</td>
+    </tr>
+    <tr>
+      <td>Student 3</td>
+      <td><strong>Mostafa Ahmed Abdelglel</strong></td>
+      <td><code>9230873</code></td>
+      <td>mostafa.morsi04@eng-st.cu.edu.eg</td>
+      <td>Network Services Engineer — Router DHCP pools &amp; exclusions, DNS/HTTP server setup, PAT/NAT Overload on R-HQ2</td>
+    </tr>
+    <tr>
+      <td>Student 4</td>
+      <td><strong>Tasneem Mohammed</strong></td>
+      <td><code>9230297</code></td>
+      <td>tasneem.elbaqy04@eng-st.cu.edu.eg</td>
+      <td>Network Security &amp; Testing Engineer — Extended Named ACLs, 16-test connectivity matrix, security verification</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 2: NETWORK DIAGRAM ==================== -->
+<h2>2. Network Architecture &amp; Topology Diagram</h2>
+<p>The Engineering Corporation network connects a multi-department <strong>Headquarters (HQ)</strong> and a remote <strong>Branch Office</strong> through an enterprise WAN/Internet edge router (<code>R-HQ2</code>) to an external ISP router (<code>R-ISP</code>) and external web server (<code>INTERNET-SERVER</code>).</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 860 515" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <!-- Zone backgrounds -->
+    <rect x="12" y="198" width="445" height="306" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="24" y="216" font-size="11" font-weight="700" fill="#1e40af">HEADQUARTERS (HQ) — VLANs 10, 20, 30, 50</text>
+
+    <rect x="475" y="198" width="373" height="306" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="488" y="216" font-size="11" font-weight="700" fill="#166534">BRANCH OFFICE — VLANs 60, 70</text>
+
+    <rect x="275" y="6" width="320" height="122" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="287" y="23" font-size="10.5" font-weight="700" fill="#991b1b">EXTERNAL INTERNET (No OSPF)</text>
+
+    <!-- Links -->
+    <!-- INTERNET-SERVER to R-ISP -->
+    <line x1="435" y1="62" x2="435" y2="85" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="444" y="77" font-size="9" fill="#991b1b" font-weight="600">198.51.100.0/24 (G0/1 ↔ Fa0)</text>
+
+    <!-- R-ISP to R-HQ2 -->
+    <line x1="435" y1="121" x2="435" y2="152" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="444" y="141" font-size="9" fill="#991b1b" font-weight="600">203.0.113.0/30 (G0/0 .1 ↔ G0/2 .2 [NAT OUT])</text>
+
+    <!-- R-HQ2 to R-HQ1 -->
+    <line x1="375" y1="175" x2="235" y2="232" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="152" y="188" font-size="9" fill="#1e3a8a" font-weight="600">WAN: 10.0.0.4/30</text>
+    <text x="132" y="200" font-size="8.5" fill="#334155">R-HQ2 G0/0 (.6) ↔ R-HQ1 G0/1 (.5)</text>
+
+    <!-- R-HQ2 to R-BR1 -->
+    <line x1="495" y1="175" x2="655" y2="232" stroke="#15803d" stroke-width="2.2"/>
+    <text x="580" y="188" font-size="9" fill="#166534" font-weight="600">WAN: 10.0.0.0/30</text>
+    <text x="565" y="200" font-size="8.5" fill="#334155">R-HQ2 G0/1 (.1) ↔ R-BR1 G0/1 (.2)</text>
+
+    <!-- R-HQ1 to SW-HQ1 -->
+    <line x1="235" y1="274" x2="235" y2="305" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="242" y="294" font-size="8.5" fill="#1e40af" font-weight="600">802.1Q Trunk (G0/0 ↔ G0/1) VLANs 10,20,30,50</text>
+
+    <!-- SW-HQ1 to SW-HQ2 -->
+    <line x1="235" y1="341" x2="235" y2="395" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="242" y="373" font-size="8.5" fill="#1e40af" font-weight="600">802.1Q Trunk (G0/2 ↔ G0/1)</text>
+
+    <!-- R-BR1 to SW-BR1 -->
+    <line x1="655" y1="274" x2="655" y2="305" stroke="#15803d" stroke-width="2.4"/>
+    <text x="662" y="294" font-size="8.5" fill="#166534" font-weight="600">802.1Q Trunk (G0/0 ↔ G0/1) VLANs 60,70</text>
+
+    <!-- SW-BR1 to SW-BR2 -->
+    <line x1="655" y1="341" x2="655" y2="395" stroke="#15803d" stroke-width="2.4"/>
+    <text x="662" y="373" font-size="8.5" fill="#166534" font-weight="600">802.1Q Trunk (G0/2 ↔ G0/1)</text>
+
+    <!-- End-device links HQ1 -->
+    <line x1="175" y1="323" x2="132" y2="323" stroke="#475569" stroke-width="1.3"/>
+    <!-- End-device links HQ2 -->
+    <line x1="175" y1="413" x2="132" y2="413" stroke="#475569" stroke-width="1.3"/>
+    <line x1="295" y1="413" x2="330" y2="413" stroke="#475569" stroke-width="1.3"/>
+    <!-- End-device links BR1 -->
+    <line x1="595" y1="323" x2="555" y2="323" stroke="#475569" stroke-width="1.3"/>
+    <!-- End-device links BR2 -->
+    <line x1="595" y1="413" x2="555" y2="413" stroke="#475569" stroke-width="1.3"/>
+
+    <!-- Nodes -->
+    <!-- INTERNET-SERVER -->
+    <rect x="355" y="29" width="160" height="33" rx="5" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.5"/>
+    <text x="435" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">INTERNET-SERVER</text>
+    <text x="435" y="56" text-anchor="middle" font-size="8.2" fill="#fee2e2">198.51.100.10/24 (HTTP)</text>
+
+    <!-- R-ISP -->
+    <rect x="365" y="85" width="140" height="36" rx="18" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5"/>
+    <text x="435" y="101" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">R-ISP (2911)</text>
+    <text x="435" y="114" text-anchor="middle" font-size="8" fill="#fee2e2">G0/0: .113.1 | G0/1: .100.1</text>
+
+    <!-- R-HQ2 -->
+    <rect x="355" y="152" width="160" height="40" rx="18" fill="#0f2d52" stroke="#091d36" stroke-width="1.5"/>
+    <text x="435" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">R-HQ2 — Edge Router</text>
+    <text x="435" y="182" text-anchor="middle" font-size="8" fill="#bfdbfe">OSPF Area 0 | S* 0/0 | PAT (G0/2)</text>
+
+    <!-- R-HQ1 -->
+    <rect x="150" y="232" width="170" height="42" rx="18" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="235" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">R-HQ1 (2911) — ROAS</text>
+    <text x="235" y="263" text-anchor="middle" font-size="8" fill="#dbeafe">OSPF | 3 DHCP | ACL: G0/0.20 in</text>
+
+    <!-- R-BR1 -->
+    <rect x="570" y="232" width="170" height="42" rx="18" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+    <text x="655" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">R-BR1 (2911) — ROAS</text>
+    <text x="655" y="263" text-anchor="middle" font-size="8" fill="#dcfce7">OSPF | 2 DHCP | ACL: G0/0.70 in</text>
+
+    <!-- SW-HQ1 -->
+    <rect x="175" y="305" width="120" height="36" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="235" y="321" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SW-HQ1 (2960)</text>
+    <text x="235" y="334" text-anchor="middle" font-size="8" fill="#dbeafe">VLANs 10, 20, 30, 50</text>
+
+    <!-- SW-HQ2 -->
+    <rect x="175" y="395" width="120" height="36" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="235" y="411" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SW-HQ2 (2960)</text>
+    <text x="235" y="424" text-anchor="middle" font-size="8" fill="#dbeafe">VLANs 10, 20, 30, 50</text>
+
+    <!-- SW-BR1 -->
+    <rect x="595" y="305" width="120" height="36" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+    <text x="655" y="321" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SW-BR1 (2960)</text>
+    <text x="655" y="334" text-anchor="middle" font-size="8" fill="#dcfce7">VLANs 60, 70</text>
+
+    <!-- SW-BR2 -->
+    <rect x="595" y="395" width="120" height="36" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+    <text x="655" y="411" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SW-BR2 (2960)</text>
+    <text x="655" y="424" text-anchor="middle" font-size="8" fill="#dcfce7">VLANs 60, 70</text>
+
+    <!-- HQ1 End Devices Box -->
+    <rect x="20" y="285" width="112" height="96" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="26" y="299" font-size="8.2" font-weight="700" fill="#1e3a8a">SW-HQ1 Access Ports</text>
+    <text x="26" y="313" font-size="7.8" fill="#0f172a">Fa0/1 HQ-PC1 (V10)</text>
+    <text x="26" y="326" font-size="7.8" fill="#0f172a">Fa0/2 HQ-PC2 (V10)</text>
+    <text x="26" y="339" font-size="7.8" fill="#0f172a">Fa0/3 HQ-PC3 (V20)</text>
+    <text x="26" y="352" font-size="7.8" fill="#0f172a">Fa0/4 HQ-PC4 (V30)</text>
+    <text x="26" y="365" font-size="7.8" font-weight="700" fill="#b45309">Fa0/5 ADMIN-WEB</text>
+    <text x="34" y="375" font-size="7.4" fill="#b45309">(V10: 192.168.10.10)</text>
+
+    <!-- HQ2 End Devices Box -->
+    <rect x="20" y="395" width="112" height="66" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="26" y="409" font-size="8.2" font-weight="700" fill="#1e3a8a">SW-HQ2 PCs</text>
+    <text x="26" y="423" font-size="7.8" fill="#0f172a">Fa0/1 HQ-PC5 (V20)</text>
+    <text x="26" y="436" font-size="7.8" fill="#0f172a">Fa0/2 HQ-PC6 (V30)</text>
+    <text x="26" y="449" font-size="7.8" fill="#0f172a">Fa0/3 HQ-PC7 (V30)</text>
+
+    <!-- DNS-WEB Box -->
+    <rect x="330" y="391" width="118" height="62" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="389" y="406" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">DNS-WEB (Fa0/4)</text>
+    <text x="389" y="419" text-anchor="middle" font-size="8" fill="#78350f">VLAN 50: 192.168.50.10</text>
+    <text x="389" y="432" text-anchor="middle" font-size="7.6" fill="#78350f">DNS (3 A-Records)</text>
+    <text x="389" y="444" text-anchor="middle" font-size="7.6" fill="#78350f">HTTP Portal</text>
+
+    <!-- BR1 End Devices Box -->
+    <rect x="485" y="299" width="100" height="54" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="491" y="313" font-size="8.2" font-weight="700" fill="#166534">SW-BR1 (V60)</text>
+    <text x="491" y="327" font-size="7.8" fill="#0f172a">Fa0/1 BR-PC1</text>
+    <text x="491" y="340" font-size="7.8" fill="#0f172a">Fa0/2 BR-PC2</text>
+
+    <!-- BR2 End Devices Box -->
+    <rect x="485" y="395" width="100" height="54" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="491" y="409" font-size="8.2" font-weight="700" fill="#166534">SW-BR2 (V70)</text>
+    <text x="491" y="423" font-size="7.8" fill="#0f172a">Fa0/1 BR-PC3</text>
+    <text x="491" y="436" font-size="7.8" fill="#0f172a">Fa0/2 BR-PC4</text>
+
+    <!-- Legend -->
+    <text x="24" y="494" font-size="8" fill="#475569">All Ethernet connections use Copper Straight-Through cables. Internal OSPF Process 1 Area 0 runs exclusively on R-HQ1, R-HQ2, and R-BR1.</text>
+  </svg>
+</div>
+
+<!-- ==================== SECTION 3: DEVICE LIST ==================== -->
+<h2>3. Required Device List</h2>
+<p>The implemented topology uses the exact hardware models and quantities specified in the project requirements (22 devices total):</p>
+<table>
+  <thead>
+    <tr>
+      <th>Device Category</th>
+      <th>Model</th>
+      <th>Quantity</th>
+      <th>Device Names</th>
+      <th>Network Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Internal Routers</td>
+      <td><code>Cisco 2911</code></td>
+      <td>3</td>
+      <td><code>R-HQ1</code>, <code>R-HQ2</code>, <code>R-BR1</code></td>
+      <td>HQ Inter-VLAN/DHCP/ACL, Enterprise WAN/NAT Edge, Branch Inter-VLAN/DHCP/ACL</td>
+    </tr>
+    <tr>
+      <td>ISP Router</td>
+      <td><code>Cisco 2911</code></td>
+      <td>1</td>
+      <td><code>R-ISP</code></td>
+      <td>External ISP simulation router (isolated from internal OSPF)</td>
+    </tr>
+    <tr>
+      <td>Layer 2 Switches</td>
+      <td><code>Cisco 2960</code></td>
+      <td>4</td>
+      <td><code>SW-HQ1</code>, <code>SW-HQ2</code>, <code>SW-BR1</code>, <code>SW-BR2</code></td>
+      <td>Department access switching, VLAN segmentation, 802.1Q trunking</td>
+    </tr>
+    <tr>
+      <td>End-User PCs</td>
+      <td><code>PC-PT</code></td>
+      <td>11</td>
+      <td><code>HQ-PC1</code>–<code>HQ-PC7</code>, <code>BR-PC1</code>–<code>BR-PC4</code></td>
+      <td>DHCP client workstations across 5 user VLANs</td>
+    </tr>
+    <tr>
+      <td>Internal Servers</td>
+      <td><code>Server-PT</code></td>
+      <td>2</td>
+      <td><code>DNS-WEB</code>, <code>ADMIN-WEB</code></td>
+      <td>Internal DNS &amp; corporate web portal (VLAN 50); Admin HTTP server (VLAN 10)</td>
+    </tr>
+    <tr>
+      <td>External Server</td>
+      <td><code>Server-PT</code></td>
+      <td>1</td>
+      <td><code>INTERNET-SERVER</code></td>
+      <td>External HTTP web server behind <code>R-ISP</code> (<code>198.51.100.10</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 4: IP ADDRESSING TABLE ==================== -->
+<h2>4. Complete IP Addressing Table</h2>
+
+<h3>4.1 Subnet Allocation Summary</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Segment / Purpose</th>
+      <th>VLAN</th>
+      <th>Network Address</th>
+      <th>Subnet Mask</th>
+      <th>Default Gateway</th>
+      <th>Usable Host Range</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>HQ Administration (<code>ADMIN</code>)</td><td>10</td><td><code>192.168.10.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.10.1</code></td><td>.1–.20 Reserved; .21–.254 DHCP</td></tr>
+    <tr><td>HQ Engineering (<code>ENGINEERING</code>)</td><td>20</td><td><code>192.168.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.20.1</code></td><td>.1–.20 Reserved; .21–.254 DHCP</td></tr>
+    <tr><td>HQ IT Department (<code>IT</code>)</td><td>30</td><td><code>192.168.30.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.30.1</code></td><td>.1–.20 Reserved; .21–.254 DHCP</td></tr>
+    <tr><td>HQ Servers (<code>SERVERS</code>)</td><td>50</td><td><code>192.168.50.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.50.1</code></td><td>Static addressing (<code>.10</code> = DNS-WEB)</td></tr>
+    <tr><td>Branch Staff (<code>BRANCH-STAFF</code>)</td><td>60</td><td><code>192.168.60.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.60.1</code></td><td>.1–.20 Reserved; .21–.254 DHCP</td></tr>
+    <tr><td>Branch Students (<code>BRANCH-STUDENTS</code>)</td><td>70</td><td><code>192.168.70.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.70.1</code></td><td>.1–.20 Reserved; .21–.254 DHCP</td></tr>
+    <tr><td>WAN Link: <code>R-HQ2 ↔ R-BR1</code></td><td>N/A</td><td><code>10.0.0.0/30</code></td><td><code>255.255.255.252</code></td><td>Point-to-Point</td><td><code>10.0.0.1</code> (R-HQ2), <code>10.0.0.2</code> (R-BR1)</td></tr>
+    <tr><td>WAN Link: <code>R-HQ1 ↔ R-HQ2</code></td><td>N/A</td><td><code>10.0.0.4/30</code></td><td><code>255.255.255.252</code></td><td>Point-to-Point</td><td><code>10.0.0.5</code> (R-HQ1), <code>10.0.0.6</code> (R-HQ2)</td></tr>
+    <tr><td>ISP Uplink: <code>R-ISP ↔ R-HQ2</code></td><td>N/A</td><td><code>203.0.113.0/30</code></td><td><code>255.255.255.252</code></td><td>Point-to-Point</td><td><code>203.0.113.1</code> (R-ISP), <code>203.0.113.2</code> (R-HQ2)</td></tr>
+    <tr><td>External Internet Server LAN</td><td>N/A</td><td><code>198.51.100.0/24</code></td><td><code>255.255.255.0</code></td><td><code>198.51.100.1</code></td><td>Static (<code>.10</code> = INTERNET-SERVER)</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 End-Device &amp; Server IP Assignments (Verified from Actual DHCP Bindings)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Device</th>
+      <th>Connected Switch Port</th>
+      <th>VLAN</th>
+      <th>Addressing Mode</th>
+      <th>Assigned / Observed IP</th>
+      <th>Subnet Mask</th>
+      <th>Default Gateway</th>
+      <th>DNS Server</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>ADMIN-WEB</code></td><td>SW-HQ1 Fa0/5</td><td>10</td><td>Static</td><td><code>192.168.10.10</code></td><td>255.255.255.0</td><td>192.168.10.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>DNS-WEB</code></td><td>SW-HQ2 Fa0/4</td><td>50</td><td>Static</td><td><code>192.168.50.10</code></td><td>255.255.255.0</td><td>192.168.50.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>INTERNET-SERVER</code></td><td>R-ISP G0/1</td><td>Ext.</td><td>Static</td><td><code>198.51.100.10</code></td><td>255.255.255.0</td><td>198.51.100.1</td><td>N/A</td></tr>
+    <tr><td><code>HQ-PC1</code> / <code>HQ-PC2</code></td><td>SW-HQ1 Fa0/1, Fa0/2</td><td>10</td><td>DHCP (<code>HQ-ADMIN</code>)</td><td><code>192.168.10.21</code>, <code>.22</code></td><td>255.255.255.0</td><td>192.168.10.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>HQ-PC3</code> / <code>HQ-PC5</code></td><td>SW-HQ1 Fa0/3, SW-HQ2 Fa0/1</td><td>20</td><td>DHCP (<code>HQ-ENGINEERING</code>)</td><td><code>192.168.20.21</code>, <code>.22</code></td><td>255.255.255.0</td><td>192.168.20.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>HQ-PC4</code> / <code>HQ-PC6</code> / <code>HQ-PC7</code></td><td>SW-HQ1 Fa0/4, SW-HQ2 Fa0/2–3</td><td>30</td><td>DHCP (<code>HQ-IT</code>)</td><td><code>192.168.30.21</code>, <code>.22</code>, <code>.23</code></td><td>255.255.255.0</td><td>192.168.30.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>BR-PC1</code> / <code>BR-PC2</code></td><td>SW-BR1 Fa0/1, Fa0/2</td><td>60</td><td>DHCP (<code>BRANCH-STAFF</code>)</td><td><code>192.168.60.21</code>, <code>.22</code></td><td>255.255.255.0</td><td>192.168.60.1</td><td>192.168.50.10</td></tr>
+    <tr><td><code>BR-PC3</code> / <code>BR-PC4</code></td><td>SW-BR2 Fa0/1, Fa0/2</td><td>70</td><td>DHCP (<code>BRANCH-STUDENTS</code>)</td><td><code>192.168.70.21</code>, <code>.22</code></td><td>255.255.255.0</td><td>192.168.70.1</td><td>192.168.50.10</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 5: VLAN TABLE ==================== -->
+<h2>5. VLAN &amp; Switch Port Assignment Table</h2>
+<p>All 4 Cisco 2960 switches run PVST spanning-tree, enforce <code>switchport mode access</code> on host ports, and configure IEEE 802.1Q trunks with explicit allowed VLAN lists (<code>10,20,30,50</code> at HQ; <code>60,70</code> at Branch).</p>
+
+<div class="two-col">
+  <div>
+    <h3>5.1 HQ Switches (<code>SW-HQ1</code> &amp; <code>SW-HQ2</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Switch</th><th>Port</th><th>Mode</th><th>VLAN / Allowed</th><th>Connected To</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SW-HQ1</td><td><code>Fa0/1</code></td><td>Access</td><td>10 (ADMIN)</td><td>HQ-PC1</td></tr>
+        <tr><td>SW-HQ1</td><td><code>Fa0/2</code></td><td>Access</td><td>10 (ADMIN)</td><td>HQ-PC2</td></tr>
+        <tr><td>SW-HQ1</td><td><code>Fa0/3</code></td><td>Access</td><td>20 (ENGINEERING)</td><td>HQ-PC3</td></tr>
+        <tr><td>SW-HQ1</td><td><code>Fa0/4</code></td><td>Access</td><td>30 (IT)</td><td>HQ-PC4</td></tr>
+        <tr><td>SW-HQ1</td><td><code>Fa0/5</code></td><td>Access</td><td>10 (ADMIN)</td><td>ADMIN-WEB</td></tr>
+        <tr><td>SW-HQ1</td><td><code>G0/1</code></td><td><strong>Trunk</strong></td><td>10,20,30,50</td><td>R-HQ1 G0/0</td></tr>
+        <tr><td>SW-HQ1</td><td><code>G0/2</code></td><td><strong>Trunk</strong></td><td>10,20,30,50</td><td>SW-HQ2 G0/1</td></tr>
+        <tr><td>SW-HQ2</td><td><code>Fa0/1</code></td><td>Access</td><td>20 (ENGINEERING)</td><td>HQ-PC5</td></tr>
+        <tr><td>SW-HQ2</td><td><code>Fa0/2</code></td><td>Access</td><td>30 (IT)</td><td>HQ-PC6</td></tr>
+        <tr><td>SW-HQ2</td><td><code>Fa0/3</code></td><td>Access</td><td>30 (IT)</td><td>HQ-PC7</td></tr>
+        <tr><td>SW-HQ2</td><td><code>Fa0/4</code></td><td>Access</td><td>50 (SERVERS)</td><td>DNS-WEB</td></tr>
+        <tr><td>SW-HQ2</td><td><code>G0/1</code></td><td><strong>Trunk</strong></td><td>10,20,30,50</td><td>SW-HQ1 G0/2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h3>5.2 Branch Switches (<code>SW-BR1</code> &amp; <code>SW-BR2</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Switch</th><th>Port</th><th>Mode</th><th>VLAN / Allowed</th><th>Connected To</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SW-BR1</td><td><code>Fa0/1</code></td><td>Access</td><td>60 (BRANCH-STAFF)</td><td>BR-PC1</td></tr>
+        <tr><td>SW-BR1</td><td><code>Fa0/2</code></td><td>Access</td><td>60 (BRANCH-STAFF)</td><td>BR-PC2</td></tr>
+        <tr><td>SW-BR1</td><td><code>G0/1</code></td><td><strong>Trunk</strong></td><td>60,70</td><td>R-BR1 G0/0</td></tr>
+        <tr><td>SW-BR1</td><td><code>G0/2</code></td><td><strong>Trunk</strong></td><td>60,70</td><td>SW-BR2 G0/1</td></tr>
+        <tr><td>SW-BR2</td><td><code>Fa0/1</code></td><td>Access</td><td>70 (BRANCH-STUDENTS)</td><td>BR-PC3</td></tr>
+        <tr><td>SW-BR2</td><td><code>Fa0/2</code></td><td>Access</td><td>70 (BRANCH-STUDENTS)</td><td>BR-PC4</td></tr>
+        <tr><td>SW-BR2</td><td><code>G0/1</code></td><td><strong>Trunk</strong></td><td>60,70</td><td>SW-BR1 G0/2</td></tr>
+      </tbody>
+    </table>
+    <div class="callout small">
+      <strong>Trunk &amp; VLAN Database Verification:</strong> Every HQ switch maintains all four HQ VLANs (<code>10, 20, 30, 50</code>) in its VLAN database, and every Branch switch maintains both Branch VLANs (<code>60, 70</code>), ensuring transit frames (e.g., VLAN 50 traversing <code>SW-HQ1</code> and VLAN 70 traversing <code>SW-BR1</code>) are forwarded without drops.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 6: ROUTER INTERFACE TABLE ==================== -->
+<h2>6. Router Interface Table</h2>
+<p>Verified directly from <code>show ip interface brief</code> and <code>show running-config</code> on all four Cisco 2911 routers:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Router</th>
+      <th>Interface</th>
+      <th>IP Address</th>
+      <th>Subnet Mask</th>
+      <th>Encap / Special Role</th>
+      <th>Status / Protocol</th>
+      <th>Connected Peer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/0</code></td><td>Unassigned</td><td>—</td><td>Parent Trunk Interface (no IP)</td><td><span class="badge pass">up / up</span></td><td>SW-HQ1 G0/1</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/0.10</code></td><td><code>192.168.10.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 10 (ADMIN GW)</td><td><span class="badge pass">up / up</span></td><td>VLAN 10</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/0.20</code></td><td><code>192.168.20.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 20; <code>ENGINEERING-IN in</code></td><td><span class="badge pass">up / up</span></td><td>VLAN 20</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/0.30</code></td><td><code>192.168.30.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 30 (IT GW)</td><td><span class="badge pass">up / up</span></td><td>VLAN 30</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/0.50</code></td><td><code>192.168.50.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 50 (SERVERS GW)</td><td><span class="badge pass">up / up</span></td><td>VLAN 50</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>G0/1</code></td><td><code>10.0.0.5</code></td><td>255.255.255.252</td><td>HQ WAN Link (OSPF Area 0)</td><td><span class="badge pass">up / up</span></td><td>R-HQ2 G0/0</td></tr>
+    <tr><td><code>R-HQ2</code></td><td><code>G0/0</code></td><td><code>10.0.0.6</code></td><td>255.255.255.252</td><td>OSPF Area 0; <code>ip nat inside</code></td><td><span class="badge pass">up / up</span></td><td>R-HQ1 G0/1</td></tr>
+    <tr><td><code>R-HQ2</code></td><td><code>G0/1</code></td><td><code>10.0.0.1</code></td><td>255.255.255.252</td><td>OSPF Area 0; <code>ip nat inside</code></td><td><span class="badge pass">up / up</span></td><td>R-BR1 G0/1</td></tr>
+    <tr><td><code>R-HQ2</code></td><td><code>G0/2</code></td><td><code>203.0.113.2</code></td><td>255.255.255.252</td><td>ISP Uplink (No OSPF); <code>ip nat outside</code></td><td><span class="badge pass">up / up</span></td><td>R-ISP G0/0</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>G0/0</code></td><td>Unassigned</td><td>—</td><td>Parent Trunk Interface (no IP)</td><td><span class="badge pass">up / up</span></td><td>SW-BR1 G0/1</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>G0/0.60</code></td><td><code>192.168.60.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 60 (BRANCH-STAFF GW)</td><td><span class="badge pass">up / up</span></td><td>VLAN 60</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>G0/0.70</code></td><td><code>192.168.70.1</code></td><td>255.255.255.0</td><td>802.1Q VLAN 70; <code>BRANCH-STUDENTS-IN in</code></td><td><span class="badge pass">up / up</span></td><td>VLAN 70</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>G0/1</code></td><td><code>10.0.0.2</code></td><td>255.255.255.252</td><td>Branch WAN Link (OSPF Area 0)</td><td><span class="badge pass">up / up</span></td><td>R-HQ2 G0/1</td></tr>
+    <tr><td><code>R-ISP</code></td><td><code>G0/0</code></td><td><code>203.0.113.1</code></td><td>255.255.255.252</td><td>External Customer Link (No OSPF)</td><td><span class="badge pass">up / up</span></td><td>R-HQ2 G0/2</td></tr>
+    <tr><td><code>R-ISP</code></td><td><code>G0/1</code></td><td><code>198.51.100.1</code></td><td>255.255.255.0</td><td>External Internet Server Gateway</td><td><span class="badge pass">up / up</span></td><td>INTERNET-SERVER</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 7: ROUTING SUMMARY ==================== -->
+<h2>7. Routing Summary (Inter-VLAN, OSPF &amp; Default Route)</h2>
+<ul>
+  <li><strong>Inter-VLAN Routing (Router-on-a-Stick):</strong> Implemented on <code>R-HQ1</code> (<code>G0/0.10</code>, <code>.20</code>, <code>.30</code>, <code>.50</code>) for Headquarters and on <code>R-BR1</code> (<code>G0/0.60</code>, <code>.70</code>) for Branch using IEEE 802.1Q encapsulation matching each VLAN ID.</li>
+  <li><strong>Internal Dynamic Routing (OSPF):</strong> Single-area OSPF (<strong>Process ID 1</strong>, <strong>Area 0</strong>, Administrative Distance <code>110</code>) runs strictly on the three internal routers (<code>R-HQ1</code>, <code>R-HQ2</code>, <code>R-BR1</code>).</li>
+  <li><strong>ISP Isolation:</strong> <code>R-ISP</code> does <strong>not</strong> participate in OSPF and has no routes to internal RFC 1918 networks (<code>Gateway of last resort is not set</code>; only directly connected <code>203.0.113.0/30</code> and <code>198.51.100.0/24</code>), matching real-world ISP isolation.</li>
+  <li><strong>Default Route &amp; Propagation:</strong> <code>R-HQ2</code> has static default route <code>ip route 0.0.0.0 0.0.0.0 203.0.113.1</code> (<code>S*</code>) and runs <code>default-information originate</code> under <code>router ospf 1</code>, advertising <code>O*E2 0.0.0.0/0</code> automatically to both <code>R-HQ1</code> and <code>R-BR1</code>.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>Router</th>
+      <th>OSPF Router ID</th>
+      <th>OSPF Advertised Networks (Area 0)</th>
+      <th>OSPF Neighbors (Verified State)</th>
+      <th>Dynamic / Default Routes Learned</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>R-HQ1</code></td>
+      <td><code>192.168.50.1</code></td>
+      <td><code>192.168.10.0/24</code>, <code>.20.0/24</code>, <code>.30.0/24</code>, <code>.50.0/24</code>, <code>10.0.0.4/30</code></td>
+      <td><code>203.0.113.2</code> (R-HQ2) — <code>FULL/DR</code> via <code>G0/1</code></td>
+      <td><code>O</code>: <code>10.0.0.0/30</code>, <code>192.168.60.0/24</code>, <code>192.168.70.0/24</code>; <code>O*E2 0.0.0.0/0</code> via <code>10.0.0.6</code></td>
+    </tr>
+    <tr>
+      <td><code>R-HQ2</code></td>
+      <td><code>203.0.113.2</code> (ASBR)</td>
+      <td><code>10.0.0.4/30</code>, <code>10.0.0.0/30</code> + <code>default-information originate</code></td>
+      <td><code>192.168.50.1</code> (R-HQ1, <code>FULL/BDR</code>)<br><code>192.168.70.1</code> (R-BR1, <code>FULL/BDR</code>)</td>
+      <td><code>O</code>: All 6 LANs (<code>.10</code>, <code>.20</code>, <code>.30</code>, <code>.50</code>, <code>.60</code>, <code>.70</code>); <code>S* 0.0.0.0/0</code> via <code>203.0.113.1</code></td>
+    </tr>
+    <tr>
+      <td><code>R-BR1</code></td>
+      <td><code>192.168.70.1</code></td>
+      <td><code>192.168.60.0/24</code>, <code>192.168.70.0/24</code>, <code>10.0.0.0/30</code></td>
+      <td><code>203.0.113.2</code> (R-HQ2) — <code>FULL/DR</code> via <code>G0/1</code></td>
+      <td><code>O</code>: <code>10.0.0.4/30</code>, <code>192.168.10/20/30/50.0/24</code>; <code>O*E2 0.0.0.0/0</code> via <code>10.0.0.1</code></td>
+    </tr>
+    <tr>
+      <td><code>R-ISP</code></td>
+      <td>N/A (No OSPF)</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Connected only: <code>203.0.113.0/30</code> (<code>G0/0</code>), <code>198.51.100.0/24</code> (<code>G0/1</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 8: DHCP SUMMARY ==================== -->
+<h2>8. DHCP Summary</h2>
+<p>DHCP is served directly by the site routers (<code>R-HQ1</code> for HQ client VLANs and <code>R-BR1</code> for Branch client VLANs). Addresses <code>.1–.20</code> are excluded in every client subnet to reserve gateway and static server addresses (such as <code>ADMIN-WEB</code> at <code>192.168.10.10</code>). All five pools distribute DNS server <code>192.168.50.10</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>DHCP Server</th>
+      <th>Pool Name</th>
+      <th>VLAN</th>
+      <th>Network / Mask</th>
+      <th>Default Gateway</th>
+      <th>DNS Server</th>
+      <th>Excluded Range</th>
+      <th>Verified Active Leases (<code>show ip dhcp binding</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>R-HQ1</code></td><td><code>HQ-ADMIN</code></td><td>10</td><td>192.168.10.0/24</td><td>192.168.10.1</td><td>192.168.50.10</td><td>.10.1 – .10.20</td><td><code>192.168.10.21</code>, <code>192.168.10.22</code> (2 PCs)</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>HQ-ENGINEERING</code></td><td>20</td><td>192.168.20.0/24</td><td>192.168.20.1</td><td>192.168.50.10</td><td>.20.1 – .20.20</td><td><code>192.168.20.21</code>, <code>192.168.20.22</code> (2 PCs)</td></tr>
+    <tr><td><code>R-HQ1</code></td><td><code>HQ-IT</code></td><td>30</td><td>192.168.30.0/24</td><td>192.168.30.1</td><td>192.168.50.10</td><td>.30.1 – .30.20</td><td><code>192.168.30.21</code>, <code>.22</code>, <code>.23</code> (3 PCs)</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>BRANCH-STAFF</code></td><td>60</td><td>192.168.60.0/24</td><td>192.168.60.1</td><td>192.168.50.10</td><td>.60.1 – .60.20</td><td><code>192.168.60.21</code>, <code>192.168.60.22</code> (2 PCs)</td></tr>
+    <tr><td><code>R-BR1</code></td><td><code>BRANCH-STUDENTS</code></td><td>70</td><td>192.168.70.0/24</td><td>192.168.70.1</td><td>192.168.50.10</td><td>.70.1 – .70.20</td><td><code>192.168.70.21</code>, <code>192.168.70.22</code> (2 PCs)</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 9 & 10: DNS & HTTP SUMMARY ==================== -->
+<div class="two-col">
+  <div>
+    <h2>9. DNS Summary</h2>
+    <p>Hosted on <code>DNS-WEB</code> (<code>192.168.50.10</code>, VLAN 50) with DNS service enabled and distributed to all DHCP clients. Verified via <code>nslookup</code> from both HQ and Branch PCs.</p>
+    <table>
+      <thead>
+        <tr><th>Domain Name (FQDN)</th><th>Record Type</th><th>Resolved IP</th><th>Target Server</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>www.cmps301.local</code></td><td>A Record</td><td><code>192.168.50.10</code></td><td>DNS-WEB</td></tr>
+        <tr><td><code>dns.cmps301.local</code></td><td>A Record</td><td><code>192.168.50.10</code></td><td>DNS-WEB</td></tr>
+        <tr><td><code>www.admin.local</code></td><td>A Record</td><td><code>192.168.10.10</code></td><td>ADMIN-WEB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2>10. HTTP Web Services Summary</h2>
+    <p>HTTP (TCP port 80) is enabled on all three servers with customized <code>index.html</code> pages matching project specifications:</p>
+    <table>
+      <thead>
+        <tr><th>Server</th><th>URL / IP</th><th>Exact Page Content / Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>DNS-WEB</code></td><td><code>http://www.cmps301.local</code><br>(<code>192.168.50.10</code>)</td><td><em>CMPS301 Engineering Corporation<br>Internal Network Web Portal</em></td></tr>
+        <tr><td><code>ADMIN-WEB</code></td><td><code>http://www.admin.local</code><br>(<code>192.168.10.10</code>)</td><td>Internal Administration Web Portal (blocked for Engineering &amp; Branch-Students)</td></tr>
+        <tr><td><code>INTERNET-SERVER</code></td><td><code>http://198.51.100.10</code></td><td><em>CMPS301 External Internet Server</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== SECTION 11: NAT/PAT SUMMARY ==================== -->
+<h2>11. NAT / PAT (Overload) Summary</h2>
+<p>PAT (Port Address Translation / NAT Overload) is configured on the edge router <code>R-HQ2</code> so all six internal RFC 1918 subnets can simultaneously access the external Internet using the single public IP on interface <code>G0/2</code> (<code>203.0.113.2</code>).</p>
+
+<div class="two-col">
+  <div>
+    <table>
+      <thead>
+        <tr><th>NAT Parameter</th><th>Implemented Configuration on <code>R-HQ2</code></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NAT Mode</td><td>PAT / Dynamic NAT Overload (Many-to-One)</td></tr>
+        <tr><td>Inside Interfaces</td><td><code>GigabitEthernet0/0</code> (HQ), <code>GigabitEthernet0/1</code> (Branch)</td></tr>
+        <tr><td>Outside Interface</td><td><code>GigabitEthernet0/2</code> (<code>203.0.113.2/30</code>)</td></tr>
+        <tr><td>Translation Command</td><td><code>ip nat inside source list 1 interface G0/2 overload</code></td></tr>
+        <tr><td>Standard ACL <code>1</code></td><td>Permits <code>192.168.10.0</code>, <code>.20.0</code>, <code>.30.0</code>, <code>.50.0</code>, <code>.60.0</code>, <code>.70.0/24</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <pre>R-HQ2# show ip nat translations
+Pro  Inside global      Inside local        Outside local     Outside global
+tcp  203.0.113.2:1025   192.168.10.21:1025  198.51.100.10:80  198.51.100.10:80
+tcp  203.0.113.2:1026   192.168.70.21:1026  198.51.100.10:80  198.51.100.10:80
+
+R-HQ2# show ip nat statistics
+Total translations: 2 (0 static, 2 dynamic, 2 extended)
+Outside Interfaces: GigabitEthernet0/2
+Inside Interfaces:  GigabitEthernet0/0 , GigabitEthernet0/1
+Hits: 16  Misses: 2</pre>
+  </div>
+</div>
+
+<!-- ==================== SECTION 12: ACL SUMMARY ==================== -->
+<h2>12. ACL Security Policy Summary</h2>
+<p>Extended Named ACLs are placed <strong>inbound as close to the traffic source as possible</strong> (on the source VLAN gateway sub-interfaces) so prohibited packets are discarded immediately before consuming WAN or inter-VLAN bandwidth.</p>
+
+<h3>12.1 ACL 1: <code>BRANCH-STUDENTS-IN</code> — Applied on <code>R-BR1</code>, Interface <code>G0/0.70</code>, Direction: <code>IN</code></h3>
+<table>
+  <thead>
+    <tr><th>Seq</th><th>Action</th><th>Protocol</th><th>Source</th><th>Destination</th><th>Port</th><th>Verified Matches</th><th>Policy Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10</td><td><span class="badge fail">DENY</span></td><td>IP</td><td><code>192.168.70.0/24</code></td><td><code>192.168.10.0/24</code></td><td>Any</td><td><strong>20 matches</strong></td><td>Req 1: Block all IP traffic from Branch-Students to Admin</td></tr>
+    <tr><td>20</td><td><span class="badge pass">PERMIT</span></td><td>TCP</td><td><code>192.168.70.0/24</code></td><td><code>host 192.168.50.10</code></td><td>80 (www)</td><td><strong>5 matches</strong></td><td>Req 2: Explicitly permit HTTP to internal web server</td></tr>
+    <tr><td>30</td><td><span class="badge pass">PERMIT</span></td><td>UDP</td><td><code>192.168.70.0/24</code></td><td><code>host 192.168.50.10</code></td><td>53 (domain)</td><td><strong>3 matches</strong></td><td>Req 3: Explicitly permit DNS (UDP) to DNS-WEB</td></tr>
+    <tr><td>40</td><td><span class="badge pass">PERMIT</span></td><td>TCP</td><td><code>192.168.70.0/24</code></td><td><code>host 192.168.50.10</code></td><td>53 (domain)</td><td>0 matches</td><td>Req 3: Explicitly permit DNS (TCP) to DNS-WEB</td></tr>
+    <tr><td>50</td><td><span class="badge pass">PERMIT</span></td><td>IP</td><td><code>any</code></td><td><code>any</code></td><td>Any</td><td><strong>9 matches</strong></td><td>Override implicit deny; preserves Internet, DHCP &amp; other traffic</td></tr>
+  </tbody>
+</table>
+
+<h3>12.2 ACL 2: <code>ENGINEERING-IN</code> — Applied on <code>R-HQ1</code>, Interface <code>G0/0.20</code>, Direction: <code>IN</code></h3>
+<table>
+  <thead>
+    <tr><th>Seq</th><th>Action</th><th>Protocol</th><th>Source</th><th>Destination</th><th>Port</th><th>Verified Matches</th><th>Policy Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10</td><td><span class="badge fail">DENY</span></td><td>TCP</td><td><code>192.168.20.0/24</code></td><td><code>192.168.10.0/24</code></td><td>80 (www)</td><td><strong>12 matches</strong></td><td>Req 5: Block Engineering HTTP (TCP 80) to Admin (must precede Seq 20)</td></tr>
+    <tr><td>20</td><td><span class="badge pass">PERMIT</span></td><td>IP</td><td><code>192.168.20.0/24</code></td><td><code>192.168.10.0/24</code></td><td>Any</td><td><strong>4 matches</strong></td><td>Req 4: Permit all other IP traffic (e.g., ICMP ping) to Admin</td></tr>
+    <tr><td>30</td><td><span class="badge pass">PERMIT</span></td><td>IP</td><td><code>any</code></td><td><code>any</code></td><td>Any</td><td><strong>4 matches</strong></td><td>Override implicit deny; preserves IT, DNS/HTTP, Branch &amp; Internet</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 13: CONNECTIVITY RESULTS ==================== -->
+<h2>13. Required Connectivity Matrix &amp; Test Results</h2>
+<p>All 16 mandatory connectivity matrix tests (plus 8 additional security tests and 14 service tests) were executed directly in Packet Tracer against <code>Group10_EnterpriseNetwork.pkt</code>. Every test matched its expected result 100%.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:9%">Test ID</th>
+      <th style="width:17%">Source VLAN / PC</th>
+      <th style="width:19%">Destination</th>
+      <th style="width:27%">Test Command / Action</th>
+      <th style="width:9%">Expected</th>
+      <th style="width:9%">Actual</th>
+      <th style="width:10%">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>CT-001</td><td>ADMIN (HQ-PC1)</td><td>ENGINEERING (HQ-PC3)</td><td><code>ping 192.168.20.21</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-002</td><td>ADMIN (HQ-PC1)</td><td>IT (HQ-PC4)</td><td><code>ping 192.168.30.21</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-003</td><td>ADMIN (HQ-PC1)</td><td>SERVER (DNS-WEB)</td><td><code>ping 192.168.50.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-004</td><td>ENGINEERING (HQ-PC3)</td><td>ADMIN (ADMIN-WEB)</td><td><code>ping 192.168.10.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-005</td><td>ENGINEERING (HQ-PC3)</td><td>IT (HQ-PC4)</td><td><code>ping 192.168.30.21</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-006</td><td>ENGINEERING (HQ-PC3)</td><td>SERVER (DNS-WEB)</td><td><code>ping 192.168.50.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-007</td><td>IT (HQ-PC4)</td><td>ADMIN (ADMIN-WEB)</td><td><code>ping 192.168.10.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-008</td><td>IT (HQ-PC4)</td><td>ENGINEERING (HQ-PC3)</td><td><code>ping 192.168.20.21</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-009</td><td>IT (HQ-PC4)</td><td>SERVER (DNS-WEB)</td><td><code>ping 192.168.50.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-010</td><td>BRANCH-STAFF (BR-PC1)</td><td>ADMIN (ADMIN-WEB)</td><td><code>ping 192.168.10.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-011</td><td>BRANCH-STAFF (BR-PC1)</td><td>SERVER (DNS-WEB)</td><td><code>ping 192.168.50.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-012</td><td>BRANCH-STUDENTS (BR-PC3)</td><td>ADMIN (ADMIN-WEB)</td><td><code>ping 192.168.10.10</code></td><td><span class="badge fail">FAIL</span></td><td><span class="badge fail">FAIL</span></td><td>Verified (ACL)</td></tr>
+    <tr><td>CT-013</td><td>BRANCH-STUDENTS (BR-PC3)</td><td>SERVER (DNS-WEB)</td><td>Browser: <code>http://192.168.50.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-014</td><td>BRANCH-STUDENTS (BR-PC3)</td><td>DNS (DNS-WEB)</td><td><code>nslookup www.cmps301.local</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified</td></tr>
+    <tr><td>CT-015</td><td>BRANCH-STUDENTS (BR-PC3)</td><td>INTERNET-SERVER</td><td>Browser: <code>http://198.51.100.10</code></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td>Verified (PAT)</td></tr>
+    <tr><td>CT-016</td><td>ENGINEERING (HQ-PC3)</td><td>ADMIN (HTTP Port 80)</td><td>Browser: <code>http://192.168.10.10</code></td><td><span class="badge fail">FAIL</span></td><td><span class="badge fail">FAIL</span></td><td>Verified (ACL)</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 14: TROUBLESHOOTING RESULTS ==================== -->
+<h2>14. Troubleshooting &amp; Verification Results</h2>
+<p>During integration and staged verification across all four engineering phases, the team performed systematic diagnostics and resolved the following operational checks:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:20%">Area / Scenario</th>
+      <th style="width:24%">Observed Symptom / Risk</th>
+      <th style="width:24%">Diagnostic Command(s)</th>
+      <th style="width:26%">Root Cause &amp; Verified Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>Transit VLANs Across Multi-Switch Trunks</strong></td>
+      <td><code>DNS-WEB</code> (VLAN 50 on <code>SW-HQ2</code>) and <code>BR-PC3/4</code> (VLAN 70 on <code>SW-BR2</code>) must cross upstream switches that have no local access ports in those VLANs.</td>
+      <td><code>show vlan brief</code><br><code>show interfaces trunk</code></td>
+      <td>Created VLAN 50 on <code>SW-HQ1</code> and VLAN 70 on <code>SW-BR1</code>, and explicitly configured <code>switchport trunk allowed vlan 10,20,30,50</code> (HQ) and <code>60,70</code> (Branch). Verified active forwarding state on all trunks.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>Default Route Propagation &amp; ISP Isolation</strong></td>
+      <td>Internal routers (<code>R-HQ1</code>, <code>R-BR1</code>) initially lacked a route to external <code>198.51.100.0/24</code> while <code>R-ISP</code> had to remain outside OSPF.</td>
+      <td><code>show ip route</code><br><code>show ip ospf neighbor</code></td>
+      <td>Configured static default route <code>0.0.0.0/0 → 203.0.113.1</code> on <code>R-HQ2</code> and added <code>default-information originate</code> in OSPF 1. Confirmed <code>O*E2 0.0.0.0/0</code> installed on both <code>R-HQ1</code> and <code>R-BR1</code> with zero OSPF peering on <code>R-ISP</code>.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>PAT Overload vs. Empty Translation Table</strong></td>
+      <td><code>show ip nat translations</code> ages out dynamically when idle; simultaneous multi-subnet external HTTP access had to share one public IP (<code>203.0.113.2</code>).</td>
+      <td><code>show ip nat translations</code><br><code>show ip nat statistics</code></td>
+      <td>Marked both <code>G0/0</code> and <code>G0/1</code> as <code>ip nat inside</code>, <code>G0/2</code> as <code>ip nat outside</code>, and applied <code>overload</code> with ACL 1 covering all 6 subnets. Verified simultaneous translations for <code>192.168.10.21:1025</code> and <code>192.168.70.21:1026</code> (16 hits, 2 misses).</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>ACL Rule Order &amp; DHCP/Internet Preservation</strong></td>
+      <td>An overly broad <code>permit ip</code> before <code>deny tcp eq 80</code> would bypass the Engineering HTTP block; omitting <code>permit ip any any</code> would drop DHCP (<code>0.0.0.0</code>) and Internet traffic via implicit deny.</td>
+      <td><code>show access-lists</code><br><code>show ip interface G0/0.20</code><br><code>show ip interface G0/0.70</code></td>
+      <td>Ordered <code>deny tcp ... eq www</code> at Seq 10 before Seq 20 <code>permit ip</code> on <code>ENGINEERING-IN</code>, and concluded both ACLs with <code>permit ip any any</code>. Verified exact hit counters (12 HTTP denies on <code>R-HQ1</code>; 20 Admin denies, 5 HTTP &amp; 3 DNS permits on <code>R-BR1</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout small" style="margin-top: 12px;">
+  <strong>Evidence Consistency Statement:</strong> Every IP address, VLAN ID, OSPF Router ID, DHCP lease, NAT translation, and ACL hit counter reported in this document was collected directly from <code>Group10_EnterpriseNetwork.pkt</code> and matches <code>Group10_CommandEvidence.txt</code> verbatim.
+</div>
+
+</body>
+</html>

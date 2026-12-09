@@ -1,0 +1,1343 @@
+==================================================
+R-HQ1
+==================================================
+
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.50  192.168.50.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.5        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+
+
+show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.6 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+O       10.0.0.0/30 [110/2] via 10.0.0.6, 01:48:14, GigabitEthernet0/1
+C       10.0.0.4/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.5/32 is directly connected, GigabitEthernet0/1
+     192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+L       192.168.10.1/32 is directly connected, GigabitEthernet0/0.10
+     192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.20.0/24 is directly connected, GigabitEthernet0/0.20
+L       192.168.20.1/32 is directly connected, GigabitEthernet0/0.20
+     192.168.30.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.30.0/24 is directly connected, GigabitEthernet0/0.30
+L       192.168.30.1/32 is directly connected, GigabitEthernet0/0.30
+     192.168.50.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.50.0/24 is directly connected, GigabitEthernet0/0.50
+L       192.168.50.1/32 is directly connected, GigabitEthernet0/0.50
+O    192.168.60.0/24 [110/3] via 10.0.0.6, 01:48:14, GigabitEthernet0/1
+O    192.168.70.0/24 [110/3] via 10.0.0.6, 01:48:14, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.6, 01:48:14, GigabitEthernet0/1
+
+
+
+show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+203.0.113.2       1   FULL/DR         00:00:39    10.0.0.6        GigabitEthernet0/1
+
+
+
+show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 192.168.50.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.10.0 0.0.0.255 area 0
+    192.168.20.0 0.0.0.255 area 0
+    192.168.30.0 0.0.0.255 area 0
+    192.168.50.0 0.0.0.255 area 0
+    10.0.0.4 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    192.168.50.1         110      00:18:10
+    192.168.70.1         110      00:18:13
+    203.0.113.2          110      00:18:10
+  Distance: (default is 110)
+
+
+show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.21    0050.0FCD.AD0D           --                     Automatic
+192.168.10.22    0060.703A.4E71           --                     Automatic
+192.168.20.21    0002.1634.C7EB           --                     Automatic
+192.168.20.22    00D0.9734.6D79           --                     Automatic
+192.168.30.21    0001.6486.95E1           --                     Automatic
+192.168.30.23    00D0.97EE.846D           --                     Automatic
+192.168.30.22    0060.70A9.E734           --                     Automatic
+
+
+
+show access-lists
+Extended IP access list ENGINEERING-IN
+    10 deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www (12 match(es))
+    20 permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 (4 match(es))
+    30 permit ip any any (4 match(es))
+
+
+
+show running-config
+Building configuration...
+
+Current configuration : 2021 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-HQ1
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.20
+ip dhcp excluded-address 192.168.20.1 192.168.20.20
+ip dhcp excluded-address 192.168.30.1 192.168.30.20
+!
+ip dhcp pool HQ-ADMIN
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.50.10
+ip dhcp pool HQ-ENGINEERING
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.50.10
+ip dhcp pool HQ-IT
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.50.10
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524B0G2-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip access-group ENGINEERING-IN in
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+!
+interface GigabitEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.0.255 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended ENGINEERING-IN
+ deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www
+ permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+==================================================
+R-HQ2
+==================================================
+
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.0.0.6        YES manual up                    up 
+GigabitEthernet0/1     10.0.0.1        YES manual up                    up 
+GigabitEthernet0/2     203.0.113.2     YES manual up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+
+show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.1/32 is directly connected, GigabitEthernet0/1
+C       10.0.0.4/30 is directly connected, GigabitEthernet0/0
+L       10.0.0.6/32 is directly connected, GigabitEthernet0/0
+O    192.168.10.0/24 [110/2] via 10.0.0.5, 01:52:09, GigabitEthernet0/0
+O    192.168.20.0/24 [110/2] via 10.0.0.5, 01:52:09, GigabitEthernet0/0
+O    192.168.30.0/24 [110/2] via 10.0.0.5, 01:52:09, GigabitEthernet0/0
+O    192.168.50.0/24 [110/2] via 10.0.0.5, 01:52:09, GigabitEthernet0/0
+O    192.168.60.0/24 [110/2] via 10.0.0.2, 01:52:09, GigabitEthernet0/1
+O    192.168.70.0/24 [110/2] via 10.0.0.2, 01:52:09, GigabitEthernet0/1
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L       203.0.113.2/32 is directly connected, GigabitEthernet0/2
+S*   0.0.0.0/0 [1/0] via 203.0.113.1
+
+
+show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+192.168.50.1      1   FULL/BDR        00:00:36    10.0.0.5        GigabitEthernet0/0
+192.168.70.1      1   FULL/BDR        00:00:37    10.0.0.2        GigabitEthernet0/1
+
+show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 203.0.113.2
+  It is an autonomous system boundary router
+  Redistributing External Routes from,
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.0.4 0.0.0.3 area 0
+    10.0.0.0 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    192.168.50.1         110      00:21:46
+    192.168.70.1         110      00:21:49
+    203.0.113.2          110      00:21:45
+  Distance: (default is 110)
+
+show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+tcp 203.0.113.2:1025   192.168.10.21:1025 198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1026   192.168.70.21:1026 198.51.100.10:80   198.51.100.10:80
+
+
+show ip nat statistics
+Total translations: 2 (0 static, 2 dynamic, 2 extended)
+Outside Interfaces: GigabitEthernet0/2
+Inside Interfaces: GigabitEthernet0/0 , GigabitEthernet0/1
+Hits: 16  Misses: 2
+Expired translations: 0
+Dynamic mappings:
+
+show access-lists
+Standard IP access list 1
+    10 permit 192.168.10.0 0.0.0.255 (2 match(es))
+    20 permit 192.168.20.0 0.0.0.255
+    30 permit 192.168.30.0 0.0.0.255
+    40 permit 192.168.50.0 0.0.0.255
+    50 permit 192.168.60.0 0.0.0.255
+    60 permit 192.168.70.0 0.0.0.255 (2 match(es))
+
+show running-config
+Building configuration...
+
+Current configuration : 1281 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-HQ2
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524E438-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.6 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.0.4 0.0.0.3 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ default-information originate
+!
+ip nat inside source list 1 interface GigabitEthernet0/2 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+access-list 1 permit 192.168.30.0 0.0.0.255
+access-list 1 permit 192.168.50.0 0.0.0.255
+access-list 1 permit 192.168.60.0 0.0.0.255
+access-list 1 permit 192.168.70.0 0.0.0.255
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+==================================================
+R-BR1
+==================================================
+
+show ip interface brief
+
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.60  192.168.60.1    YES manual up                    up 
+GigabitEthernet0/0.70  192.168.70.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.2        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+
+show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.2/32 is directly connected, GigabitEthernet0/1
+O       10.0.0.4/30 [110/2] via 10.0.0.1, 01:54:53, GigabitEthernet0/1
+O    192.168.10.0/24 [110/3] via 10.0.0.1, 01:54:53, GigabitEthernet0/1
+O    192.168.20.0/24 [110/3] via 10.0.0.1, 01:54:53, GigabitEthernet0/1
+O    192.168.30.0/24 [110/3] via 10.0.0.1, 01:54:53, GigabitEthernet0/1
+O    192.168.50.0/24 [110/3] via 10.0.0.1, 01:54:53, GigabitEthernet0/1
+     192.168.60.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.60.0/24 is directly connected, GigabitEthernet0/0.60
+L       192.168.60.1/32 is directly connected, GigabitEthernet0/0.60
+     192.168.70.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.70.0/24 is directly connected, GigabitEthernet0/0.70
+L       192.168.70.1/32 is directly connected, GigabitEthernet0/0.70
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.1, 01:55:03, GigabitEthernet0/1
+
+
+show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+203.0.113.2       1   FULL/DR         00:00:31    10.0.0.1        GigabitEthernet0/1
+
+show ip protocols
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 192.168.70.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.60.0 0.0.0.255 area 0
+    192.168.70.0 0.0.0.255 area 0
+    10.0.0.0 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    192.168.50.1         110      00:24:59
+    192.168.70.1         110      00:25:01
+    203.0.113.2          110      00:24:58
+  Distance: (default is 110)
+
+
+
+show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.60.21    0060.2FAA.2ECA           --                     Automatic
+192.168.60.22    0040.0BA2.C626           --                     Automatic
+192.168.70.21    0060.3E77.4416           --                     Automatic
+192.168.70.22    0001.96D1.77A3           --                     Automatic
+
+show access-lists
+Extended IP access list BRANCH-STUDENTS-IN
+    10 deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255 (20 match(es))
+    20 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www (5 match(es))
+    30 permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain (3 match(es))
+    40 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+    50 permit ip any any (9 match(es))
+
+show running-config
+Building configuration...
+
+Current configuration : 1724 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-BR1
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.60.1 192.168.60.20
+ip dhcp excluded-address 192.168.70.1 192.168.70.20
+!
+ip dhcp pool BRANCH-STAFF
+ network 192.168.60.0 255.255.255.0
+ default-router 192.168.60.1
+ dns-server 192.168.50.10
+ip dhcp pool BRANCH-STUDENTS
+ network 192.168.70.0 255.255.255.0
+ default-router 192.168.70.1
+ dns-server 192.168.50.10
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524USAH-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+!
+interface GigabitEthernet0/0.70
+ encapsulation dot1Q 70
+ ip address 192.168.70.1 255.255.255.0
+ ip access-group BRANCH-STUDENTS-IN in
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.168.60.0 0.0.0.255 area 0
+ network 192.168.70.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended BRANCH-STUDENTS-IN
+ deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
+ permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+ permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+==================================================
+R-ISP
+==================================================
+
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     203.0.113.1     YES manual up                    up 
+GigabitEthernet0/1     198.51.100.1    YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+
+show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/24 is directly connected, GigabitEthernet0/1
+L       198.51.100.1/32 is directly connected, GigabitEthernet0/1
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/0
+L       203.0.113.1/32 is directly connected, GigabitEthernet0/0
+
+show running-config
+Building configuration...
+
+Current configuration : 721 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-ISP
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524ZTX5-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 203.0.113.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 198.51.100.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+==================================================
+SW-HQ1
+==================================================
+
+show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/13
+                                                Fa0/14, Fa0/15, Fa0/16, Fa0/17
+                                                Fa0/18, Fa0/19, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   ADMIN                            active    Fa0/1, Fa0/2, Fa0/5
+20   ENGINEERING                      active    Fa0/3
+30   IT                               active    Fa0/4
+50   SERVERS                          active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active  
+
+
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Gig0/2      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0001.6441.0c19    DYNAMIC     Gig0/2
+   1    00e0.f795.0c01    DYNAMIC     Gig0/1
+  10    0001.6441.0c19    DYNAMIC     Gig0/2
+  10    00e0.f795.0c01    DYNAMIC     Gig0/1
+  20    0001.6441.0c19    DYNAMIC     Gig0/2
+  20    00e0.f795.0c01    DYNAMIC     Gig0/1
+  30    0001.6441.0c19    DYNAMIC     Gig0/2
+  30    00e0.f795.0c01    DYNAMIC     Gig0/1
+  50    0001.6441.0c19    DYNAMIC     Gig0/2
+  50    00e0.f795.0c01    DYNAMIC     Gig0/1
+
+show running-config
+Building configuration...
+
+Current configuration : 1467 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-HQ1
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 10
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+!
+interface FastEthernet0/3
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/4
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/5
+ switchport access vlan 10
+ switchport mode access
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 10,20,30,50
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport trunk allowed vlan 10,20,30,50
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+==================================================
+SW-HQ2
+==================================================
+
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/2
+10   ADMIN                            active    
+20   ENGINEERING                      active    Fa0/1
+30   IT                               active    Fa0/2, Fa0/3
+50   SERVERS                          active    Fa0/4
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50
+
+show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0060.5cc3.441a    DYNAMIC     Gig0/1
+  10    00e0.f795.0c01    DYNAMIC     Gig0/1
+  20    00e0.f795.0c01    DYNAMIC     Gig0/1
+  30    00e0.f795.0c01    DYNAMIC     Gig0/1
+  50    00e0.f795.0c01    DYNAMIC     Gig0/1
+
+show running-config
+Building configuration...
+
+Current configuration : 1350 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-HQ2
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/3
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/4
+ switchport access vlan 50
+ switchport mode access
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 10,20,30,50
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+==================================================
+SW-BR1
+==================================================
+
+show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Fa0/24
+60   BRANCH-STAFF                     active    Fa0/1, Fa0/2
+70   BRANCH-STUDENTS                  active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Gig0/2      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      60,70
+Gig0/2      60,70
+
+Port        Vlans allowed and active in management domain
+Gig0/1      60,70
+Gig0/2      60,70
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      60,70
+Gig0/2      60,70
+
+show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    000c.85b2.8001    DYNAMIC     Gig0/1
+   1    0090.2b6b.1819    DYNAMIC     Gig0/2
+  60    000c.85b2.8001    DYNAMIC     Gig0/1
+  60    0090.2b6b.1819    DYNAMIC     Gig0/2
+  70    000c.85b2.8001    DYNAMIC     Gig0/1
+  70    0090.2b6b.1819    DYNAMIC     Gig0/2
+
+show running-config
+Building configuration...
+
+Current configuration : 1302 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-BR1
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 60
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 60
+ switchport mode access
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 60,70
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport trunk allowed vlan 60,70
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+==================================================
+SW-BR2
+==================================================
+
+show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Fa0/24, Gig0/2
+60   BRANCH-STAFF                     active    
+70   BRANCH-STUDENTS                  active    Fa0/1, Fa0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+
+
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      60,70
+
+Port        Vlans allowed and active in management domain
+Gig0/1      60,70
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      60,70
+
+show mac address-table
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    00e0.8fea.1c1a    DYNAMIC     Gig0/1
+  60    000c.85b2.8001    DYNAMIC     Gig0/1
+  70    000c.85b2.8001    DYNAMIC     Gig0/1
+
+show running-config
+Building configuration...
+
+Current configuration : 1242 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-BR2
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 70
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 70
+ switchport mode access
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 60,70
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
