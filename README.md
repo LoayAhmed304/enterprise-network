@@ -1,57 +1,32 @@
-# Engineering Corporation Network
+# Enterprise Network Simulation
 
-## Overview
+A complete multi-site enterprise network built in **Cisco Packet Tracer 9.0** for **CMPS301 (Computer Networks)** at the Faculty of Engineering, Cairo University.
 
-A complete enterprise computer network representing a fictional engineering corporation using Cisco Packet Tracer. As part of CMPS301 (Computer Networks) course.
+The network connects a multi-department **Headquarters (HQ)** and a remote **Branch Office** across point-to-point WAN links to a simulated **ISP and External Internet**, integrating VLAN segmentation, dynamic routing, core network services, and ACL-based security policies.
+
+![Packet Tracer Network Topology](images/pkt.png)
+
+## Key Features
+
+- **VLANs & 802.1Q Trunking:** Logical department isolation across 4 Cisco 2960 switches at HQ (`ADMIN`, `ENGINEERING`, `IT`, `SERVERS`) and Branch (`BRANCH-STAFF`, `BRANCH-STUDENTS`).
+- **Inter-VLAN & Dynamic Routing:** Router-on-a-Stick gateways and single-area **OSPF (Area 0)** across 3 internal Cisco 2911 routers (`R-HQ1`, `R-HQ2`, `R-BR1`), with default-route propagation to the ISP edge (`R-ISP`).
+- **Network Services:** Router-hosted **DHCP** pools, internal **DNS** (`www.cmps301.local`, `www.admin.local`), internal & external **HTTP** web servers, and **PAT (NAT Overload)** on `R-HQ2` for Internet access.
+- **Security Policies (ACLs):** Extended Named ACLs placed close to traffic sources to block `BRANCH-STUDENTS` from `ADMIN` and restrict `ENGINEERING` from opening `ADMIN` web services (HTTP port 80) while preserving ICMP and general connectivity.
+
+## Network Subnets
+
+| VLAN | Segment           | Subnet            | Default Gateway | Notes                                  |
+| :--- | :---------------- | :---------------- | :-------------- | :------------------------------------- |
+| `10` | HQ — Admin        | `192.168.10.0/24` | `192.168.10.1`  | DHCP clients + `ADMIN-WEB` (`.10`)     |
+| `20` | HQ — Engineering  | `192.168.20.0/24` | `192.168.20.1`  | DHCP clients (HTTP to Admin blocked)   |
+| `30` | HQ — IT           | `192.168.30.0/24` | `192.168.30.1`  | DHCP clients                           |
+| `50` | HQ — Servers      | `192.168.50.0/24` | `192.168.50.1`  | Static (`DNS-WEB` at `.10`)            |
+| `60` | Branch — Staff    | `192.168.60.0/24` | `192.168.60.1`  | DHCP clients                           |
+| `70` | Branch — Students | `192.168.70.0/24` | `192.168.70.1`  | DHCP clients (All IP to Admin blocked) |
 
 ## Repository Structure
 
-| Path                     | Description                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| `packet-tracer/main.pkt` | Main Packet Tracer project containing the entire network topology and configuration. |
-| `configs/`               | Device-specific configuration documentation, organized by device type.               |
-| `tests/`                 | Network test cases used to verify functionality and prevent regressions.             |
-| `CHANGELOG.txt`          | Brief, chronological record of significant project changes.                          |
-| `README.md`              | Project maintenance guidelines.                                                      |
-
-## Contribution Guidelines
-
-### 1. Making Changes
-
-- Before starting, make sure you have the latest version of the repository.
-- Use a separate Git branch for each significant change.
-- ⚠️ Avoid modifying the main `.pkt` file simultaneously with other contributors.
-- Assign an integrator to consolidate changes into the main project file when necessary.
-
-### 2. Configuration Documentation
-
-- Every network device should have its own configuration file under `configs/`.
-- Configuration files should primarily use tables to document device settings.
-- Include a Notes section for additional information that cannot be represented in tables.
-- Keep documentation synchronized with the actual Packet Tracer configuration.
-
-  > These will help when reviewing the PRs. In addition, they also will later be merged and double-checked into the final required design document.
-
-### 3. Changelog
-
-- Every significant project change must have a corresponding changelog entry.
-- Entries must follow the established structure and field order.
-- Keep descriptions brief and focused on actual changes.
-- List all project files modified by the change.
-
-> This should make the PR tracking and review process easier. Also may help in future debugging
-
-### 4. Testing
-
-- Try the relevant test cases after modifying the network.
-- All existing tests must pass before merging changes into `main`, unless an intentional change in requirements justifies updating a test.
-- Update the test cases whenever network requirements or expected behavior change.
-- Record test failures and investigate them before merging.
-
-> Should help not breaking pre-existing working scenarios.
-
-## General Rule
-
-Any change to the network must be reflected in the relevant configuration documentation, tested against the existing test cases, and recorded in the changelog.
-
-**The main Packet Tracer file, documentation, and changelog must always represent the same project state.**
+- `packet-tracer/main.pkt` — Full Packet Tracer topology and device configurations (open with **Cisco Packet Tracer 9.0+**).
+- `configs/` — Per-device configuration tables for all routers, switches, servers, and PCs.
+- `tests/` — Connectivity matrix, routing, network services, and ACL security test cases.
+- `CHANGELOG.txt` — Chronological log of network implementation milestones.
